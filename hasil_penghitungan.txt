@@ -1,0 +1,5 @@
+=== HASIL PENGHITUNGAN TEKS ===
+Jumlah Kata: 1
+Jumlah Karakter: 6
+Jumlah Kalimat: 1
+Jumlah Paragraf: 1

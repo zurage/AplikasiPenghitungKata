@@ -1,3 +1,7 @@
+
+import javax.swing.JOptionPane;
+import java.io.FileWriter;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -14,6 +18,12 @@ public class FormPenghitungKata extends javax.swing.JFrame {
      */
     public FormPenghitungKata() {
         initComponents();
+
+        lblKata.setText("Jumlah Kata: 0");
+        lblKarakter.setText("Jumlah Karakter: 0");
+        lblKalimat.setText("Jumlah Kalimat: 0");
+        lblParagraf.setText("Jumlah Paragraf: 0");
+
     }
 
     /**
@@ -25,21 +35,185 @@ public class FormPenghitungKata extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnKarakter = new javax.swing.JPanel();
+        lblKata = new javax.swing.JLabel();
+        lblKarakter = new javax.swing.JLabel();
+        lblKalimat = new javax.swing.JLabel();
+        lblParagraf = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtTeks = new javax.swing.JTextArea();
+        txtCari = new javax.swing.JTextField();
+        btnHitung = new javax.swing.JButton();
+        btnCari = new javax.swing.JButton();
+        btnSimpan = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        lblKata.setText("Kata :");
+
+        lblKarakter.setText("Karaktek :");
+
+        lblKalimat.setText("Kalimat :");
+
+        lblParagraf.setText("Paragraf :");
+
+        txtTeks.setColumns(20);
+        txtTeks.setRows(5);
+        txtTeks.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTeksKeyReleased(evt);
+            }
+        });
+        jScrollPane1.setViewportView(txtTeks);
+
+        btnHitung.setText("Hitung");
+        btnHitung.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHitungActionPerformed(evt);
+            }
+        });
+
+        btnCari.setText("Cari");
+        btnCari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCariActionPerformed(evt);
+            }
+        });
+
+        btnSimpan.setText("Simpan");
+        btnSimpan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout btnKarakterLayout = new javax.swing.GroupLayout(btnKarakter);
+        btnKarakter.setLayout(btnKarakterLayout);
+        btnKarakterLayout.setHorizontalGroup(
+            btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnKarakterLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1)
+                    .addGroup(btnKarakterLayout.createSequentialGroup()
+                        .addGroup(btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblKalimat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblKarakter, javax.swing.GroupLayout.DEFAULT_SIZE, 139, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnKarakterLayout.createSequentialGroup()
+                        .addGroup(btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(btnKarakterLayout.createSequentialGroup()
+                                .addComponent(lblKata, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(137, 137, 137))
+                            .addGroup(btnKarakterLayout.createSequentialGroup()
+                                .addComponent(lblParagraf, javax.swing.GroupLayout.DEFAULT_SIZE, 136, Short.MAX_VALUE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnSimpan)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnCari)
+                        .addGap(12, 12, 12)
+                        .addComponent(btnHitung)))
+                .addContainerGap())
+        );
+        btnKarakterLayout.setVerticalGroup(
+            btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnKarakterLayout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addComponent(lblKata)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblKarakter)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblKalimat)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblParagraf)
+                    .addGroup(btnKarakterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnSimpan)
+                        .addComponent(btnCari)
+                        .addComponent(btnHitung)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE)
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(btnKarakter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(btnKarakter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
+         try (FileWriter writer = new FileWriter("hasil_penghitungan.txt")) {
+            writer.write("=== HASIL PENGHITUNGAN TEKS ===\n");
+            writer.write(lblKata.getText() + "\n");
+            writer.write(lblKarakter.getText() + "\n");
+            writer.write(lblKalimat.getText() + "\n");
+            writer.write(lblParagraf.getText() + "\n");
+
+            JOptionPane.showMessageDialog(this,
+                    "Hasil berhasil disimpan ke file 'hasil_penghitungan.txt'");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Gagal menyimpan file: " + e.getMessage());
+        }        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanActionPerformed
+
+    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        String teks = txtTeks.getText().toLowerCase();
+        String kataCari = txtCari.getText().toLowerCase().trim();
+
+        if (kataCari.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Masukkan kata yang ingin dicari!");
+            return;
+        }
+
+        int count = 0;
+        int index = teks.indexOf(kataCari);
+
+        while (index != -1) {
+            count++;
+            index = teks.indexOf(kataCari, index + kataCari.length());
+        }
+
+        JOptionPane.showMessageDialog(this,
+            "Kata '" + kataCari + "' ditemukan sebanyak " + count + " kali.");      // TODO add your handling code here:
+    }//GEN-LAST:event_btnCariActionPerformed
+
+    private void btnHitungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHitungActionPerformed
+        String teks = txtTeks.getText().trim();
+
+        String[] kata = teks.isEmpty() ? new String[0] : teks.split("\\s+");
+        int jumlahKata = kata.length;
+
+        int jumlahKarakter = teks.length();
+
+        String[] kalimat = teks.isEmpty() ? new String[0] : teks.split("[.!?]+");
+        int jumlahKalimat = kalimat.length;
+
+        String[] paragraf = teks.isEmpty() ? new String[0] : teks.split("\\n+");
+        int jumlahParagraf = paragraf.length;
+
+        lblKata.setText("Jumlah Kata: " + jumlahKata);
+        lblKarakter.setText("Jumlah Karakter: " + jumlahKarakter);
+        lblKalimat.setText("Jumlah Kalimat: " + jumlahKalimat);
+        lblParagraf.setText("Jumlah Paragraf: " + jumlahParagraf);        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHitungActionPerformed
+
+    private void txtTeksKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTeksKeyReleased
+    btnHitungActionPerformed(null);        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTeksKeyReleased
 
     /**
      * @param args the command line arguments
@@ -77,5 +251,16 @@ public class FormPenghitungKata extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnHitung;
+    private javax.swing.JPanel btnKarakter;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblKalimat;
+    private javax.swing.JLabel lblKarakter;
+    private javax.swing.JLabel lblKata;
+    private javax.swing.JLabel lblParagraf;
+    private javax.swing.JTextField txtCari;
+    private javax.swing.JTextArea txtTeks;
     // End of variables declaration//GEN-END:variables
 }
